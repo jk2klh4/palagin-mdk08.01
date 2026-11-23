@@ -11,29 +11,39 @@
 <body>
     <div class="wrapper">
         <div class="sample">
-            <h1>Компоненты</h1>
-            <app-alert :title="alert.title" :content="alert.message" @closed="closedalert">
-
-            </app-alert>
+            <div>
+                <h1>Компоненты</h1>
+                <button :disabled="alert.show" class="btn btn-success m-3" @click="showAlert('Сообщение', 'success')">Show Alert</button>
+                <button :disabled="alert.show" class="btn btn-warning m-3" @click="showAlert('Предупреждение', 'warning')">Show Warning</button>
+                <button :disabled="alert.show" class="btn btn-danger m-3" @click="showAlert('Ошибка', 'danger')">Show Danger</button>
+                <app-alert v-if="alert.show" :content="alert.message" :color="alert.color" @closedalert="onCloseAlert"></app-alert>
+            </div>
         </div>
     </div>
     <script>
         const AppAlert = {
             template: `
-                <h2> {{ title }} </h2>
-                <p> {{ content }} </p>
-                <button class="btn btn-primary" @click="onClick">ОК</button>
+                <div class="alert" :class="classes">
+                    <h2> {{ title }} </h2>
+                    <p> {{ content }} </p>
+                    <button type="button" class="btn btn-primary" @click.prevent="onClick()">OK</button>
+                </div>
             `,
             props: {
-                title: { type: String, reqired: true },
-                content: { type: String, reqired: true },
-                color: { type: String, default: 'blue'}
+                title: {type: String, reqired: true},
+                content: {type: String, reqired: true},
+                color: {type: String, default: 'success'}
             },
+            computed: {
+                classes(){
+                    return 'alert-' + this.color;
+                }
+            },
+
             methods: {
-                onClick(){
+                onClick(e){
                     this.$emit('closedalert');
                 }
-
             }
         };
         let app = Vue.createApp({
@@ -41,18 +51,23 @@
                 AppAlert
             },
             data(){
-                return{
-                    alert:{
-                        title: 'Предупреждение',
-                        message: '!!!'
+                return {
+                    alert: {
+                        message: '',
+                        color: 'success',
+                        show: false
                     }
                 }
             },
             methods: {
-                onCloseAlert(e){
-                    console.log(e)
+                onCloseAlert(){
+                    this.alert.show = false;
+                },
+                showAlert(text, color='success'){
+                    this.alert.message = text;
+                    this.alert.color = color;
+                    this.alert.show = true;
                 }
-
             }
         });
         let root = app.mount('.sample');
