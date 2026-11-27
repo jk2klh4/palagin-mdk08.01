@@ -2,18 +2,22 @@
   <div class="form-group">
     <label>
       {{ label }}
-      <span
+      <fa-icon
         v-if="activated"
-        :class="valid ? 'fa fa-check-circle text-success' : 'fa fa-exclamation-circle text-danger'"></span>
+        :icon="valid ? 'check-circle' : 'exclamation-circle'"
+        :class="valid ? 'text-success' : 'text-danger'"
+      />
     </label>
     <input
       type="text"
       class="form-control"
       :value="value"
-      @input="activated = true; $emit('updated', $event.target.value)"
-    >
+      @input="activated = true; $emit('updated', $event.target.value)">
+    
   </div>
+  
 </template>
+
 
 <script>
 export default {
