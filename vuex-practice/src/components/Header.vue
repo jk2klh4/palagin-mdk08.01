@@ -10,11 +10,14 @@
     </nav>
 
     <a class="header__phone" href="">+7 999 999 99 99</a>
+    <Cart />
   </header>
 </template>
 
 <script>
+import Cart from './Cart.vue'
+
 export default {
-  name: 'AppHeader'
+  components: { Cart }
 }
 </script>

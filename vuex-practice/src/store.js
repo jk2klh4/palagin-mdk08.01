@@ -7,7 +7,7 @@ const store = {
                 id: 1,
                 name: 'Велосипед ВМ-20t',
                 description: 'Горный велосипед',
-                img: 'img/bm20t.jpg',
+                img: '/img/bm20t.jpg',
                 price: 21000,
                 promo: ''
                 
@@ -16,7 +16,7 @@ const store = {
                 id: 2,
                 name: 'Самокат А120',
                 description: 'Городской самокат',
-                img: 'img/a120.jpg',
+                img: '/img/a120.jpg',
                 price: 15000,
                 promo: ''
 
@@ -25,7 +25,7 @@ const store = {
                 id: 3,
                 name: 'Велосипед G400-b',
                 description: 'Универсальный велосипед',
-                img: 'img/g400b.jpg',
+                img: '/img/g400b.jpg',
                 price: 25000,
                 promo: ''
             },
@@ -33,7 +33,7 @@ const store = {
                 id: 4,
                 name: 'Гироскутер Z500',
                 description: 'Гироскутер для взрослых',
-                img: 'img/z500.jpg',
+                img: '/img/z500.jpg',
                 price: 12000,
                 promo: 'Скидка 15%'
             },
@@ -41,7 +41,7 @@ const store = {
                 id: 5,
                 name: 'Электросамокат L5',
                 description: 'Удобный электросамокат',
-                img: 'img/l5.jpg',
+                img: '/img/l5.jpg',
                 price: 17500,
                 promo: ''
             },
@@ -49,7 +49,7 @@ const store = {
                 id: 6,
                 name: 'Электровелосипед Q111',
                 description: 'Комфортный электровелосипед',
-                img: 'img/q111.jpg',
+                img: '/img/q111.jpg',
                 price: 30000,
                 promo: ''
             }
@@ -83,7 +83,15 @@ const store = {
     state.cart.totalCount -= item.cnt
     state.cart.totalPrice -= good.price * item.cnt
     state.cart.items = state.cart.items.filter((i) => i.id !== id)
+    },  
+    increase(state){
+        state.cnt++;
+    },
+    decrease(state){
+        if(state.cnt > 1)
+        state.cnt--;
     }
+
     },
     actions: {
     addToCart({ commit }, id) {
@@ -92,7 +100,14 @@ const store = {
 
     removeFromCart({ commit }, id) {
         commit('removeFromCart', id)
-    }
+    },
+    increase(store){
+        store.commit('increase');
+    },
+    decrease(store){
+        if(state.cnt > 1)
+        store.commit('decrease');
+        },
     }
 }
 

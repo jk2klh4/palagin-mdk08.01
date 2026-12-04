@@ -1,15 +1,14 @@
 <template>
   <div>
-    <AppHeader />
+    <Header />
     <router-view />
   </div>
 </template>
 
 <script>
-import AppHeader from './components/AppHeader.vue'
+import Header from './components/Header.vue'
 
 export default {
-  name: 'App',
-  components: { AppHeader }
+  components: { Header }
 }
 </script>

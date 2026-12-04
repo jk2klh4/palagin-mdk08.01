@@ -1,0 +1,27 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main {
+    flex: auto;
+}
+
+.cards {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+    border: solid black;
+}
+
+.card__sale {
+    border: 2px solid red;
+}
+
