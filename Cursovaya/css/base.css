@@ -1,0 +1,145 @@
+:root {
+  --color-ink: #171717;
+  --color-ink-soft: #4a4a4a;
+  --color-surface: #252525;
+  --color-surface-deep: #1c1c1c;
+  --color-muted: #b9b9b9;
+  --color-muted-dim: #8f8f8f;
+  --color-line: #d4d4d4;
+  --color-green: #b8efb5;
+  --color-pale: #e8e8f4;
+  --color-white: #fff;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: Roboto, Arial, sans-serif;
+
+  --container-width: 1120px;
+  --page-gutter: max(32px, calc((100vw - var(--container-width)) / 2));
+  --radius: 6px;
+  --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+blockquote,
+ul,
+address {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+address {
+  font-style: normal;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-width) + 64px);
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -80px;
+  left: 16px;
+  z-index: 10;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-white);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --page-gutter: 24px;
+  }
+
+  .container {
+    padding-inline: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

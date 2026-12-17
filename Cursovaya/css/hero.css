@@ -1,0 +1,132 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+  min-height: clamp(600px, 55vw, 900px);
+  background: var(--color-white);
+}
+
+.hero__panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hero__intro {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 2.4vw, 36px) 0 48px var(--page-gutter);
+}
+
+.hero__title {
+  width: 100%;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  font-family: var(--font-display);
+  font-size: clamp(44px, 4.4vw, 72px);
+  font-weight: 400;
+  line-height: 1.04;
+  text-align: right;
+}
+
+.hero__description {
+  max-width: 360px;
+  margin-bottom: clamp(28px, 3vw, 44px);
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.hero__button {
+  min-width: 240px;
+}
+
+.hero__benefits {
+  display: grid;
+  gap: 24px;
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+.hero__benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 290px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.hero__benefit-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  filter: brightness(0);
+}
+
+.hero__media {
+  position: relative;
+  min-width: 0;
+  background: var(--color-surface-deep);
+}
+
+.hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 1100px) {
+  .hero__title {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero__intro {
+    padding: 28px 24px 36px;
+  }
+
+  .hero__title {
+    margin-bottom: 20px;
+    font-size: clamp(38px, 10vw, 52px);
+    text-align: left;
+  }
+
+  .hero__description {
+    margin-bottom: 24px;
+    font-size: 16px;
+  }
+
+  .hero__button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hero__benefits {
+    gap: 16px;
+    margin-top: 0;
+    padding-top: 28px;
+  }
+
+  .hero__benefit {
+    max-width: none;
+    font-size: 14px;
+  }
+
+  .hero__media {
+    height: auto;
+  }
+
+  .hero__media img {
+    position: static;
+    height: auto;
+  }
+}

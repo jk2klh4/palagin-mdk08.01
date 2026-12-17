@@ -1,0 +1,41 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn--dark {
+  background: #484848;
+  color: var(--color-white);
+}
+
+.btn--dark:hover {
+  background: #333;
+}
+
+.btn--green {
+  background: var(--color-green);
+  color: #111;
+}
+
+.btn--green:hover {
+  background: #a5e6a1;
+}
+
+.btn--pale {
+  background: var(--color-pale);
+  color: #111;
+}
+
+.btn--pale:hover {
+  background: #dcdcf0;
+}

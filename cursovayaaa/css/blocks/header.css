@@ -1,0 +1,19 @@
+.header__top {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 36px 32px 0 0;
+}
+
+.header__logo {
+  font-family: "Prata", serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  font-size: 15px;
+}
