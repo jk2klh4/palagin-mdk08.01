@@ -1,0 +1,81 @@
+.popular {
+  padding: 80px 250px;
+  background: #262626;
+  color: #fff;
+}
+
+.popular__title {
+  margin: 0 0 40px;
+  font-family: "Prata", serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.popular__list {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.popular__item {
+  flex: 1;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-card__img {
+  width: 100%;
+  margin-bottom: 14px;
+  object-fit: cover;
+}
+
+.product-card__brand {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #9e9e9e;
+}
+
+.product-card__name {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.product-card__price {
+  margin: 0 0 16px;
+  font-weight: 700;
+}
+
+.product-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.product-card__btn {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  text-decoration: none;
+  color: #171717;
+  cursor: pointer;
+}
+
+.product-card__btn--primary {
+  background: #b8f2a6;
+}
+
+.product-card__btn--secondary {
+  background: #d4d6ff;
+}

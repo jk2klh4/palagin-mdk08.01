@@ -1,6 +1,7 @@
 .categories {
-  padding: 80px 160px;
-
+  padding: 80px 0;
+  margin-left: 250px;
+  margin-right: 250px;
 }
 
 .categories__title {
@@ -13,11 +14,19 @@
 
 .categories__list {
   display: flex;
-  gap: 24px;
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
+.categories__img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
 
 .categories__item {
   flex: 1;
